@@ -1,0 +1,45 @@
+apiVersion: snc/v1
+kind: Scenario
+metadata:
+  name: ceph
+  version: 1.0.0
+  description: Ceph storage node pre-deployment hardware check
+  minSncVersion: v0.1.0
+spec:
+  defaultProfile: fast
+  profiles:
+    fast:    { defaultDuration: 1h }
+    durable: { defaultDuration: 24h }
+  checks:
+    - name: connectivity
+      plugin: connectivity            # framework preflight, no external dependencies
+      enabled: true
+    - name: cpu
+      plugin: cpu                     # cpu plugin declares stress-ng
+      enabled: true
+      profiles:
+        fast:    { duration: 1h }
+        durable: { duration: 24h }
+      options:
+        method: all
+        workers: 0
+    - name: memory
+      plugin: memory                  # memory plugin declares stress-ng
+      enabled: true
+      profiles:
+        fast:    { duration: 1h }
+        durable: { duration: 24h }
+      options:
+        targetPercent: 90
+        workers: 16
+    # ---- planned for v2 (disabled in v1) ----
+    - name: system-disk
+      plugin: sysdisk
+      enabled: false
+    - name: data-disk
+      plugin: datadisk
+      enabled: false
+    - name: ethernet
+      plugin: ethernet
+      enabled: false
+      options: { tool: iperf2, port: 5001, mode: full-mesh-serial }

@@ -1,0 +1,52 @@
+# server-node-scenarios
+
+Scenario definitions and default criteria for
+[server-node-checker (snc)](https://github.com/taylor840326/server-node-checker).
+
+A scenario describes *what* to check on a set of Linux server nodes (profiles,
+enabled checks, plugins, options); a criteria file describes *how* results are
+judged. The `snc` binary no longer embeds scenarios — it loads them from a
+scenario repository (this one) or a local directory.
+
+## Repository layout
+
+```text
+catalog.yaml                        # scenario index (used by `snc scenarios list --remote`)
+scenarios/<name>/
+├── scenario.yaml                   # profiles, checks, plugin names, options
+├── criteria-default.yaml           # default judgement rules for this scenario
+└── README.md
+```
+
+## Using scenarios
+
+```bash
+# Pull all scenarios into ~/.config/snc/scenarios (or pass --scenario-dir)
+snc scenarios pull
+snc scenarios pull ceph
+
+# Inspect
+snc scenarios list
+snc scenarios list --remote
+snc scenarios show ceph
+
+# Run
+snc check --scenario ceph --config nodes.yaml --dry-run
+snc check --scenario ceph --config nodes.yaml --yes
+
+# Or point directly at a clone of this repository
+git clone https://github.com/taylor840326/server-node-scenarios.git
+snc check --scenario ceph --scenario-dir server-node-scenarios/scenarios --config nodes.yaml --yes
+```
+
+Search order for `--scenario <name>`: `--scenario-dir` → `$SNC_SCENARIO_DIR` →
+`./scenarios` → `~/.config/snc/scenarios` (or `$XDG_CONFIG_HOME/snc/scenarios`).
+A value containing `/` or ending in `.yaml`/`.yml` is treated as a file path.
+
+## Adding a scenario
+
+1. Create `scenarios/<name>/scenario.yaml` with `apiVersion: snc/v1`,
+   `kind: Scenario`, `metadata.{name,version,description}` and `spec.{defaultProfile,profiles,checks}`.
+2. Optionally add `criteria-default.yaml` (`apiVersion: snc/v1`, `kind: Criteria`).
+3. Add an entry to `catalog.yaml`.
+4. Verify with `snc scenarios show <name>` and `snc check --scenario <name> --dry-run`.

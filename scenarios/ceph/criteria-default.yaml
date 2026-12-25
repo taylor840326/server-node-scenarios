@@ -1,0 +1,40 @@
+apiVersion: snc/v1
+kind: Criteria
+metadata:
+  name: ceph-default
+spec:
+  checks:
+    cpu:
+      rules:
+        - metric: compute_errors
+          op: "=="
+          value: 0
+          severity: fail
+        - metric: exit_code
+          op: "=="
+          value: 0
+          severity: fail
+        - metric: cpu_busy_percent
+          op: ">="
+          value: 95
+          severity: warn
+      missing: error
+    memory:
+      rules:
+        - metric: compute_errors
+          op: "=="
+          value: 0
+          severity: fail
+        - metric: oom_events
+          op: "=="
+          value: 0
+          severity: fail
+        - metric: exit_code
+          op: "=="
+          value: 0
+          severity: fail
+        - metric: peak_mem_percent
+          op: ">="
+          value: 90
+          severity: fail
+      missing: error
