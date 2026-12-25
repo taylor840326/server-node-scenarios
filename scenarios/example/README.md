@@ -1,4 +1,4 @@
-# ceph — Ceph storage node pre-deployment check
+# example — Example storage node pre-deployment check
 
 Hardware validation for Ceph storage nodes, run before the node joins a cluster.
 
@@ -29,10 +29,10 @@ plugins' built-in rules. User-supplied `--criteria` files take precedence.
 ## Usage
 
 ```bash
-snc scenarios pull ceph
-snc deps check --scenario ceph --config nodes.yaml
-snc check --scenario ceph --config nodes.yaml --dry-run
-snc check --scenario ceph --config nodes.yaml --yes
+snc scenarios pull example
+snc deps check --scenario example --config nodes.yaml
+snc check --scenario example --config nodes.yaml --dry-run
+snc check --scenario example --config nodes.yaml --yes
 ```
 
 Nodes are supplied only through `--config nodes.yaml` (the control node is

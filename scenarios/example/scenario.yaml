@@ -1,9 +1,9 @@
 apiVersion: snc/v1
 kind: Scenario
 metadata:
-  name: ceph
+  name: example
   version: 1.0.0
-  description: Ceph storage node pre-deployment hardware check
+  description: Example storage node pre-deployment hardware check
   minSncVersion: v0.1.0
 spec:
   defaultProfile: fast

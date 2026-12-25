@@ -1,8 +1,8 @@
 apiVersion: snc/v1
 kind: Catalog
 scenarios:
-  - name: ceph
+  - name: example
     version: 1.0.0
-    description: Ceph storage node pre-deployment hardware validation
+    description: Example storage node pre-deployment hardware validation
     minSncVersion: v0.1.0
-    path: scenarios/ceph/scenario.yaml
+    path: scenarios/example/scenario.yaml

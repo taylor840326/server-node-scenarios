@@ -23,20 +23,20 @@ scenarios/<name>/
 ```bash
 # Pull all scenarios into ~/.config/snc/scenarios (or pass --scenario-dir)
 snc scenarios pull
-snc scenarios pull ceph
+snc scenarios pull example
 
 # Inspect
 snc scenarios list
 snc scenarios list --remote
-snc scenarios show ceph
+snc scenarios show example
 
 # Run
-snc check --scenario ceph --config nodes.yaml --dry-run
-snc check --scenario ceph --config nodes.yaml --yes
+snc check --scenario example --config nodes.yaml --dry-run
+snc check --scenario example --config nodes.yaml --yes
 
 # Or point directly at a clone of this repository
 git clone https://github.com/taylor840326/server-node-scenarios.git
-snc check --scenario ceph --scenario-dir server-node-scenarios/scenarios --config nodes.yaml --yes
+snc check --scenario example --scenario-dir server-node-scenarios/scenarios --config nodes.yaml --yes
 ```
 
 Search order for `--scenario <name>`: `--scenario-dir` → `$SNC_SCENARIO_DIR` →
