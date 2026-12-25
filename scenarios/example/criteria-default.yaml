@@ -1,7 +1,7 @@
 apiVersion: snc/v1
 kind: Criteria
 metadata:
-  name: ceph-default
+  name: example-default
 spec:
   checks:
     cpu:
