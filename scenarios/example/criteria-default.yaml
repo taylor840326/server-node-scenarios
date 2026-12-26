@@ -38,3 +38,18 @@ spec:
           value: 80
           severity: fail
       missing: error
+    iperf2:
+      rules:
+        - metric: pairs_failed
+          op: "=="
+          value: 0
+          severity: fail
+        - metric: pairs_error
+          op: "=="
+          value: 0
+          severity: fail
+        - metric: pairs_skipped
+          op: "=="
+          value: 0
+          severity: warn
+      missing: error

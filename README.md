@@ -10,6 +10,12 @@ enabled checks, plugins, options); a criteria file describes *how* results are
 judged. The `snc` binary no longer embeds scenarios — it loads them from a
 scenario repository (this one) or a local directory.
 
+The `example` scenario (version 1.0.2, requires snc `v0.5.0`) includes the
+Ethernet full-mesh `iperf2` throughput check, **disabled by default**. Enable it
+with `--check-param iperf2.enabled=true` and a `nodes.yaml` that defines an
+explicit `role: control` node with a reachable address and a `nics` map for
+every tested NIC.
+
 ## Repository layout
 
 ```text

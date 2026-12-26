@@ -20,8 +20,22 @@ Any duration can be overridden with `snc check --duration <1m..168h>`.
 | `connectivity` | connectivity | SSH key auth, sudo, binary dispatch | Preflight; any node failure ends the run |
 | `cpu` | cpu | `stress-ng --cpu 0 --cpu-method all` | Exit code, compute errors, CPU busy ≥ 95 % (WARN) |
 | `memory` | memory | `stress-ng --vm 16 --vm-bytes 80% of MemTotal` | Exit code, compute errors, OOM events, peak memory ≥ 80 % |
+| `iperf2` | iperf2 | `iperf -i1 -s` servers on all nodes; serial node-pair clients (forward + `-R`) | SUM bandwidth / initiator `ethtool` negotiated speed ≥ 90 %; `nic: eth0`, port 5001, `-P 32`; fast 1 min / durable 5 min per direction; **disabled by default** |
 
-`system-disk`, `data-disk` and `ethernet` are planned for v2 and disabled in v1.
+`system-disk` and `data-disk` are planned for v2 and disabled in v1; RDMA is
+reserved as well.
+
+### Enabling iperf2
+
+`iperf2` requires at least two nodes, an explicit `role: control` node with a
+reachable (non-loopback) address, and `nics: {<name>: <IP>}` on every tested
+node (default NIC `eth0`, or `nic`/`nics` option). Its dependencies are
+`iperf >= 2.1.0` and `ethtool`.
+
+```bash
+snc check --scenario example --config nodes.yaml --only-check iperf2 \
+  --check-param iperf2.enabled=true --duration 1m --yes
+```
 
 ## Judgement rules
 
