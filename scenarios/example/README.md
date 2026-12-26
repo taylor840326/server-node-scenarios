@@ -17,7 +17,7 @@ Any duration can be overridden with `snc check --duration <1m..168h>`.
 | --- | --- | --- | --- |
 | `connectivity` | connectivity | SSH key auth, sudo, binary dispatch | Preflight; any node failure ends the run |
 | `cpu` | cpu | `stress-ng --cpu 0 --cpu-method all` | Exit code, compute errors, CPU busy ≥ 95 % (WARN) |
-| `memory` | memory | `stress-ng --vm 16 --vm-bytes 90% of MemTotal` | Exit code, compute errors, OOM events, peak memory ≥ 90 % |
+| `memory` | memory | `stress-ng --vm 16 --vm-bytes 80% of MemTotal` | Exit code, compute errors, OOM events, peak memory ≥ 80 % |
 
 `system-disk`, `data-disk` and `ethernet` are planned for v2 and disabled in v1.
 

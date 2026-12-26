@@ -2,7 +2,7 @@ apiVersion: snc/v1
 kind: Catalog
 scenarios:
   - name: example
-    version: 1.0.0
+    version: 1.0.1
     description: Example storage node pre-deployment hardware validation
     minSncVersion: v0.1.0
     path: scenarios/example/scenario.yaml

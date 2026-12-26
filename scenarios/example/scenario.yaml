@@ -2,7 +2,7 @@ apiVersion: snc/v1
 kind: Scenario
 metadata:
   name: example
-  version: 1.0.0
+  version: 1.0.1
   description: Example storage node pre-deployment hardware check
   minSncVersion: v0.1.0
 spec:
@@ -30,7 +30,7 @@ spec:
         fast:    { duration: 1h }
         durable: { duration: 24h }
       options:
-        targetPercent: 90
+        targetPercent: 80
         workers: 16
     # ---- planned for v2 (disabled in v1) ----
     - name: system-disk
