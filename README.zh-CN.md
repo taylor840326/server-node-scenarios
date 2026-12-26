@@ -49,3 +49,7 @@ snc check --scenario example --scenario-dir server-node-scenarios/scenarios --co
 3. 添加 `README.md`，可选添加 `README.zh-CN.md`（存在时 `snc scenarios pull` 会一并拉取）。
 4. 在 `catalog.yaml` 中添加条目。
 5. 用 `snc scenarios show <name>` 与 `snc check --scenario <name> --dry-run` 验证。
+
+## 发布
+
+推送 `vX.Y.Z` 标签即可使用 `.github/release-notes/<tag>.md` 中的变更说明创建 Release（例如 `.github/release-notes/v1.0.0.md`）；缺少变更说明文件时工作流会失败。详见 [Releases](https://github.com/taylor840326/server-node-scenarios/releases) 页面。

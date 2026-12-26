@@ -1,0 +1,42 @@
+name: Release
+
+# Triggered by tags like v1.0.0. Every release must have a changelog file at
+# .github/release-notes/<tag>.md; the workflow fails when it is missing.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: publish scenario repository release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate release notes
+        run: |
+          set -euo pipefail
+          NOTES=".github/release-notes/${GITHUB_REF_NAME}.md"
+          if [ ! -s "$NOTES" ]; then
+            echo "missing release notes: $NOTES (every release must include a changelog)" >&2
+            exit 1
+          fi
+
+      - name: Create or update GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          NOTES=".github/release-notes/${GITHUB_REF_NAME}.md"
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release edit "${GITHUB_REF_NAME}" --notes-file "$NOTES"
+          else
+            gh release create "${GITHUB_REF_NAME}" \
+              --title "snc scenarios ${GITHUB_REF_NAME}" \
+              --notes-file "$NOTES"
+          fi

@@ -54,3 +54,10 @@ A value containing `/` or ending in `.yaml`/`.yml` is treated as a file path.
 3. Add `README.md` and optionally `README.zh-CN.md` (both are pulled by `snc scenarios pull` when present).
 4. Add an entry to `catalog.yaml`.
 5. Verify with `snc scenarios show <name>` and `snc check --scenario <name> --dry-run`.
+
+## Release
+
+Push a tag `vX.Y.Z` to publish a release with the changelog from
+`.github/release-notes/<tag>.md` (for example `.github/release-notes/v1.0.0.md`).
+The workflow fails if the changelog file is missing. See the
+[Releases](https://github.com/taylor840326/server-node-scenarios/releases) page.
