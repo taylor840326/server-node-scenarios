@@ -1,6 +1,8 @@
+English | [简体中文](README.zh-CN.md)
+
 # example — Example storage node pre-deployment check
 
-Hardware validation for Ceph storage nodes, run before the node joins a cluster.
+Example hardware validation for storage nodes, run before a node joins a cluster.
 
 ## Profiles
 

@@ -1,3 +1,5 @@
+English | [简体中文](README.zh-CN.md)
+
 # server-node-scenarios
 
 Scenario definitions and default criteria for
@@ -15,7 +17,8 @@ catalog.yaml                        # scenario index (used by `snc scenarios lis
 scenarios/<name>/
 ├── scenario.yaml                   # profiles, checks, plugin names, options
 ├── criteria-default.yaml           # default judgement rules for this scenario
-└── README.md
+├── README.md                       # English documentation
+└── README.zh-CN.md                 # Chinese documentation
 ```
 
 ## Using scenarios
@@ -48,5 +51,6 @@ A value containing `/` or ending in `.yaml`/`.yml` is treated as a file path.
 1. Create `scenarios/<name>/scenario.yaml` with `apiVersion: snc/v1`,
    `kind: Scenario`, `metadata.{name,version,description}` and `spec.{defaultProfile,profiles,checks}`.
 2. Optionally add `criteria-default.yaml` (`apiVersion: snc/v1`, `kind: Criteria`).
-3. Add an entry to `catalog.yaml`.
-4. Verify with `snc scenarios show <name>` and `snc check --scenario <name> --dry-run`.
+3. Add `README.md` and optionally `README.zh-CN.md` (both are pulled by `snc scenarios pull` when present).
+4. Add an entry to `catalog.yaml`.
+5. Verify with `snc scenarios show <name>` and `snc check --scenario <name> --dry-run`.
