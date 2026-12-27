@@ -6,3 +6,8 @@ scenarios:
     description: Example storage node pre-deployment hardware validation
     minSncVersion: v0.5.0
     path: scenarios/example/scenario.yaml
+  - name: amd-epyc
+    version: 1.0.0
+    description: AMD EPYC platform tuning check
+    minSncVersion: v0.5.1
+    path: scenarios/amd-epyc/scenario.yaml

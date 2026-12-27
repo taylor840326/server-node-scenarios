@@ -8,6 +8,8 @@
 
 `example` 场景（版本 1.0.2，需要 snc `v0.5.0`）包含以太网全网状 `iperf2` 打流检查，**默认禁用**。通过 `--check-param iperf2.enabled=true` 启用，并在 `nodes.yaml` 中显式配置一个地址可达的 `role: control` 节点，以及每个被测网卡的 `nics` 地址映射。
 
+`amd-epyc` 场景（版本 1.0.0，需要 snc `v0.5.1` 与插件 Release `plugins-v0.1.4`）运行连通性预检和 AMD EPYC 插件 `amd-cpu`、`amd-memory`、`amd-numa`、`amd-iommu`（`amd-memory` 需要 `dmidecode >= 3.0`）。非 AMD 主机上的 AMD 检查报告 SKIP。
+
 ## 仓库结构
 
 ```text
@@ -25,11 +27,13 @@ scenarios/<name>/
 # 拉取全部场景到 ~/.config/snc/scenarios（或指定 --scenario-dir）
 snc scenarios pull
 snc scenarios pull example
+snc scenarios pull amd-epyc
 
 # 查看
 snc scenarios list
 snc scenarios list --remote
 snc scenarios show example
+snc scenarios show amd-epyc
 
 # 运行
 snc check --scenario example --config nodes.yaml --dry-run

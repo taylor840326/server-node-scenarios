@@ -16,6 +16,11 @@ with `--check-param iperf2.enabled=true` and a `nodes.yaml` that defines an
 explicit `role: control` node with a reachable address and a `nics` map for
 every tested NIC.
 
+The `amd-epyc` scenario (version 1.0.0, requires snc `v0.5.1` and plugin
+release `plugins-v0.1.4`) runs the connectivity preflight plus the AMD EPYC
+plugins `amd-cpu`, `amd-memory`, `amd-numa` and `amd-iommu` (`amd-memory`
+requires `dmidecode >= 3.0`). On non-AMD hosts the AMD checks report SKIP.
+
 ## Repository layout
 
 ```text
@@ -33,11 +38,13 @@ scenarios/<name>/
 # Pull all scenarios into ~/.config/snc/scenarios (or pass --scenario-dir)
 snc scenarios pull
 snc scenarios pull example
+snc scenarios pull amd-epyc
 
 # Inspect
 snc scenarios list
 snc scenarios list --remote
 snc scenarios show example
+snc scenarios show amd-epyc
 
 # Run
 snc check --scenario example --config nodes.yaml --dry-run

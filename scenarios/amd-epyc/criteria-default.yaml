@@ -1,0 +1,6 @@
+apiVersion: snc/v1
+kind: Criteria
+metadata:
+  name: amd-epyc-default
+spec:
+  checks: {}

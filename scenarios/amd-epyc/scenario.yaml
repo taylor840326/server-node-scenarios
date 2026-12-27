@@ -1,0 +1,40 @@
+apiVersion: snc/v1
+kind: Scenario
+metadata:
+  name: amd-epyc
+  version: 1.0.0
+  description: AMD EPYC platform tuning check
+  minSncVersion: v0.5.1
+spec:
+  defaultProfile: fast
+  profiles:
+    fast:    { defaultDuration: 1m }
+    durable: { defaultDuration: 5m }
+  checks:
+    - name: connectivity
+      plugin: connectivity            # framework preflight, no external dependencies
+      enabled: true
+    - name: amd-cpu
+      plugin: amd-cpu
+      enabled: true
+      profiles:
+        fast:    { duration: 1m }
+        durable: { duration: 5m }
+    - name: amd-memory
+      plugin: amd-memory
+      enabled: true
+      profiles:
+        fast:    { duration: 1m }
+        durable: { duration: 5m }
+    - name: amd-numa
+      plugin: amd-numa
+      enabled: true
+      profiles:
+        fast:    { duration: 1m }
+        durable: { duration: 5m }
+    - name: amd-iommu
+      plugin: amd-iommu
+      enabled: true
+      profiles:
+        fast:    { duration: 1m }
+        durable: { duration: 5m }
