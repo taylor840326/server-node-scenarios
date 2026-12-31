@@ -2,9 +2,9 @@ apiVersion: snc/v1
 kind: Scenario
 metadata:
   name: example
-  version: 1.0.2
+  version: 1.0.3
   description: Example storage node pre-deployment hardware check
-  minSncVersion: v0.5.0
+  minSncVersion: v0.7.0
 spec:
   defaultProfile: fast
   profiles:
@@ -39,9 +39,11 @@ spec:
     - name: data-disk
       plugin: datadisk
       enabled: false
-    # ---- Ethernet iperf2 full-mesh throughput (v0.5.0; disabled by default) ----
+    # ---- Ethernet iperf2 full-mesh throughput (disabled by default) ----
     # Enable with --check-param iperf2.enabled=true. Requires an explicit
-    # role: control node with a reachable address and nodes[].nics addresses.
+    # role: control node with a reachable address. NIC addresses live only in
+    # options.nics.<node>.<nic> below; nodes.yaml must NOT contain nics.
+    # Replace the example node names/addresses with your own nodes.yaml values.
     - name: iperf2
       plugin: iperf2
       enabled: false
@@ -49,7 +51,10 @@ spec:
         fast:    { duration: 1m }
         durable: { duration: 5m }
       options:
-        nic: eth0
+        nics:
+          snc-01: { eth0: 10.24.8.11, eth1: 10.25.8.11 }
+          snc-02: { eth0: 10.24.8.12, eth1: 10.25.8.12 }
+          snc-03: { eth0: 10.24.8.13, eth1: 10.25.8.13 }
         port: 5001
         streams: 32
         thresholdPercent: 90

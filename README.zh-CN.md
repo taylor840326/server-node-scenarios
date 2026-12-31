@@ -6,7 +6,7 @@
 
 场景描述在一组 Linux 服务器节点上要检查*什么*（profile、启用的检查项、插件、选项）；评判规则文件描述*如何*评判结果。`snc` 二进制不再内嵌场景——它从场景仓库（本仓库）或本地目录加载场景。
 
-`example` 场景（版本 1.0.2，需要 snc `v0.5.0`）包含以太网全网状 `iperf2` 打流检查，**默认禁用**。通过 `--check-param iperf2.enabled=true` 启用，并在 `nodes.yaml` 中显式配置一个地址可达的 `role: control` 节点，以及每个被测网卡的 `nics` 地址映射。
+`example` 场景（版本 1.0.3，需要 snc `v0.7.0`）包含以太网全网状 `iperf2` 打流检查，**默认禁用**。通过 `--check-param iperf2.enabled=true` 启用，并在 `nodes.yaml` 中显式配置一个地址可达的 `role: control` 节点；被测网卡的地址只配置在场景 `iperf2` 的 `options.nics.<节点>.<网卡>` 映射中（`nodes.yaml` 中不再允许 `nics`）。
 
 `amd-epyc` 场景（版本 1.0.0，需要 snc `v0.5.1` 与插件 Release `plugins-v0.1.4`）运行连通性预检和 AMD EPYC 插件 `amd-cpu`、`amd-memory`、`amd-numa`、`amd-iommu`（`amd-memory` 需要 `dmidecode >= 3.0`）。非 AMD 主机上的 AMD 检查报告 SKIP。
 

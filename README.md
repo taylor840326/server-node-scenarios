@@ -10,11 +10,12 @@ enabled checks, plugins, options); a criteria file describes *how* results are
 judged. The `snc` binary no longer embeds scenarios — it loads them from a
 scenario repository (this one) or a local directory.
 
-The `example` scenario (version 1.0.2, requires snc `v0.5.0`) includes the
+The `example` scenario (version 1.0.3, requires snc `v0.7.0`) includes the
 Ethernet full-mesh `iperf2` throughput check, **disabled by default**. Enable it
 with `--check-param iperf2.enabled=true` and a `nodes.yaml` that defines an
-explicit `role: control` node with a reachable address and a `nics` map for
-every tested NIC.
+explicit `role: control` node with a reachable address; NIC addresses live only
+in the scenario's `iperf2` option `options.nics.<node>.<nic>` (do not put `nics`
+in `nodes.yaml`).
 
 The `amd-epyc` scenario (version 1.0.0, requires snc `v0.5.1` and plugin
 release `plugins-v0.1.4`) runs the connectivity preflight plus the AMD EPYC
