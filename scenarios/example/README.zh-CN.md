@@ -13,13 +13,15 @@
 
 任何时长都可通过 `snc check --duration <1m..168h>` 覆盖。
 
+> 插件更名说明（场景 1.0.4，插件 Release `plugins-v0.1.11`）：检查项 ID 仍为 `cpu` 与 `memory`，插件名称改为 `stress-ng-cpu` 与 `stress-ng-mem`。`--only-check`、`--check-param` 与 criteria 文件继续使用检查项 ID。
+
 ## 检查项
 
 | 检查项 | 插件 | 方法 | 检查内容 |
 | --- | --- | --- | --- |
 | `connectivity` | connectivity | SSH 免密、sudo、二进制分发 | 预检；任一节点失败即终止运行 |
-| `cpu` | cpu | `stress-ng --cpu 0 --cpu-method all` | 退出码、计算错误、CPU 占用 ≥ 95 %（WARN） |
-| `memory` | memory | `stress-ng --vm 16 --vm-bytes 80% of MemTotal` | 退出码、计算错误、OOM 事件、峰值内存 ≥ 80 % |
+| `cpu` | stress-ng-cpu | `stress-ng --cpu 0 --cpu-method all` | 退出码、计算错误、CPU 占用 ≥ 95 %（WARN） |
+| `memory` | stress-ng-mem | `stress-ng --vm 16 --vm-bytes 80% of MemTotal` | 退出码、计算错误、OOM 事件、峰值内存 ≥ 80 % |
 | `iperf2` | iperf2 | 所有节点启动 `iperf -i1 -s` 服务端；串行执行节点对客户端（正向 + `-R`） | SUM 带宽 / 发起端 `ethtool` 协商速率 ≥ 90 %；`options.nics.<node>.<nic>` 嵌套映射示例（`eth0`/`eth1`）、端口 5001、`-P 32`；fast 每方向 1 min / durable 5 min；**默认禁用** |
 
 `system-disk`、`data-disk` 计划在 v2 实现，v1 中禁用；RDMA 也保留给后续版本。

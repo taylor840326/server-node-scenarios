@@ -13,13 +13,15 @@ Example hardware validation for storage nodes, run before a node joins a cluster
 
 Any duration can be overridden with `snc check --duration <1m..168h>`.
 
+> Plugin rename (scenario 1.0.4, plugin release `plugins-v0.1.11`): the check IDs remain `cpu` and `memory`, while the plugin names are now `stress-ng-cpu` and `stress-ng-mem`. `--only-check`, `--check-param` and criteria files continue to use the check IDs.
+
 ## Checks
 
 | Check | Plugin | Method | What is checked |
 | --- | --- | --- | --- |
 | `connectivity` | connectivity | SSH key auth, sudo, binary dispatch | Preflight; any node failure ends the run |
-| `cpu` | cpu | `stress-ng --cpu 0 --cpu-method all` | Exit code, compute errors, CPU busy ≥ 95 % (WARN) |
-| `memory` | memory | `stress-ng --vm 16 --vm-bytes 80% of MemTotal` | Exit code, compute errors, OOM events, peak memory ≥ 80 % |
+| `cpu` | stress-ng-cpu | `stress-ng --cpu 0 --cpu-method all` | Exit code, compute errors, CPU busy ≥ 95 % (WARN) |
+| `memory` | stress-ng-mem | `stress-ng --vm 16 --vm-bytes 80% of MemTotal` | Exit code, compute errors, OOM events, peak memory ≥ 80 % |
 | `iperf2` | iperf2 | `iperf -i1 -s` servers on all nodes; serial node-pair clients (forward + `-R`) | SUM bandwidth / initiator `ethtool` negotiated speed ≥ 90 %; nested `options.nics.<node>.<nic>` example map (`eth0`/`eth1`), port 5001, `-P 32`; fast 1 min / durable 5 min per direction; **disabled by default** |
 
 `system-disk` and `data-disk` are planned for v2 and disabled in v1; RDMA is
